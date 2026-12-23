@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Heart, Home, Minus, Plus, RotateCcw, Shirt, ShoppingBag, Shuffle, Sparkles, Sun, X } from 'lucide-react'
-import { art, G, GARMENTS, LOOKS, OCCASIONS, rupee, SLOTS, STYLES } from './data.js'
+import { art, G, GARMENTS, LOOKS, OCCASIONS, rupee, SLOTS, STYLE_IMG, STYLES } from './data.js'
 import { useReveal } from './useReveal.js'
 
 const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -71,7 +71,7 @@ export default function App() {
     order.forEach((slot, i) => setTimeout(() => { const id = pick(slot); setSwap((s) => ({ ...s, [slot]: (s[slot] || 0) + 1 })); setBoard((b) => ({ ...b, [slot]: id })) }, reduced() ? 0 : i * 70))
     say('A fresh combination for you.')
   }
-  const match = LOOKS.find((l) => SLOTS.every(([s]) => l.pieces[s] === board[s]))
+  const match = LOOKS.find((l) => l.exact && SLOTS.every(([s]) => l.pieces[s] === board[s]))
   const saveBoard = () => {
     if (match) { if (!saved.includes(match.id)) toggleSave(match.id); else say('Already in your saved looks.') }
     else say('Saved to your board drafts. (demo)')
@@ -116,7 +116,7 @@ export default function App() {
                 <div className="scr center">
                   <p className="wm">fancymee.</p>
                   <img className="welcome-img" src={art('look-cafe')} alt="" />
-                  <h2>Let’s find your kind of pretty.</h2>
+                  <h2>Let’s find your kind of style.</h2>
                   <p className="muted">A little inspiration. A lot more you.</p>
                   <button className="btn wide" onClick={() => { setQuizStep(0); go('quiz') }}>Find my style</button>
                   <button className="tlink" onClick={() => go('foryou', 'tab')}>Skip for now</button>
@@ -128,7 +128,7 @@ export default function App() {
                   <div className="qhead"><button className="icon" aria-label="Back" onClick={() => (quizStep ? setQuizStep(quizStep - 1) : go('welcome', 'back'))}><ArrowLeft size={20} /></button><div className="prog">{[0, 1, 2].map((i) => <i key={i} className={i <= quizStep ? 'on' : ''} />)}</div><small>Step {quizStep + 1} of 3</small></div>
                   <div className="qbody" key={quizStep}>
                     {quizStep === 0 && <><h2>What feels like you?</h2><p className="muted">Choose the styles you’re naturally drawn to.</p>
-                      <div className="qgrid">{STYLES.map((s) => { const on = quiz.styles.includes(s); return <button key={s} className={'qopt' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setQuiz((q) => ({ ...q, styles: on ? q.styles.filter((x) => x !== s) : [...q.styles, s] }))}>{on && <Check size={14} />}{s}</button> })}</div></>}
+                      <div className="qgrid">{STYLES.map((s) => { const on = quiz.styles.includes(s); return <button key={s} className={'qopt' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setQuiz((q) => ({ ...q, styles: on ? q.styles.filter((x) => x !== s) : [...q.styles, s] }))}><span className={'qimg' + (STYLE_IMG[s].startsWith('g-') ? ' flat' : '')}><img src={art(STYLE_IMG[s])} alt="" /></span><span className="qlab">{s}</span>{on && <span className="qchk"><Check size={12} strokeWidth={3} /></span>}</button> })}</div></>}
                     {quizStep === 1 && <><h2>Where does life take you?</h2><p className="muted">We’ll make your outfits work for real life.</p>
                       <div className="qlist">{OCCASIONS.map((s) => { const on = quiz.occ.includes(s); return <button key={s} className={'qrow' + (on ? ' on' : '')} aria-pressed={on} onClick={() => setQuiz((q) => ({ ...q, occ: on ? q.occ.filter((x) => x !== s) : [...q.occ, s] }))}>{s}<span className="tick">{on && <Check size={13} />}</span></button> })}</div></>}
                     {quizStep === 2 && <><h2>Make it comfortable.</h2><p className="muted">A few details help us style around you.</p>
@@ -144,17 +144,16 @@ export default function App() {
               {screen === 'foryou' && (
                 <div className="scr">
                   <div className="apphead"><span className="wm">fancymee.</span><button className="avatar" aria-label="Restart onboarding" onClick={() => go('welcome', 'back')}>R</button></div>
-                  <p className="weather"><Sun size={14} /> Bhubaneswar · 24°C <em>sample</em></p>
+                  <p className="weather"><Sun size={14} /> Bhubaneswar · 24°C · light layers <em>sample</em></p>
                   <h2 className="ed">Your day, styled.</h2>
-                  <p className="muted">Light layers for a day on the move.</p>
                   <article className="hero-look" style={{ background: LOOKS[0].bg }}>
                     <span className="lbl">Today’s edit</span>
                     <button className={'heart' + (saved.includes('commute') ? ' on' : '') + (heartPop === 'commute' ? ' pop' : '')} aria-label="Save look" aria-pressed={saved.includes('commute')} onClick={() => toggleSave('commute')}><Heart size={18} /></button>
                     <img src={LOOKS[0].img} alt="" />
+                    <span className="chip-own">3 of 4 pieces from your wardrobe</span>
                   </article>
                   <h3 className="lt">{LOOKS[0].title}</h3>
                   <p className="meta">{LOOKS[0].tag}</p>
-                  <span className="chip-own">3 pieces from your wardrobe</span>
                   <button className="btn wide" onClick={() => { setLookId('commute'); go('look') }}>View the look <ArrowRight size={16} /></button>
                   <h4 className="sub">More ways to wear today</h4>
                   <div className="occ">{['All', 'Work', 'Casual', 'Date', 'Festive'].map((o) => <button key={o} className={occ === o ? 'on' : ''} aria-pressed={occ === o} onClick={() => setOcc(o)}>{o}</button>)}</div>
@@ -176,7 +175,8 @@ export default function App() {
                   <h2 className="ed sm">{look.title}</h2>
                   <p className="muted">{look.desc}</p>
                   <p className="why">{look.why.join(' · ')}</p>
-                  <h4 className="sub">Get the look</h4>
+                  <h4 className="sub">{look.exact ? 'Get the look' : 'Recreate it with your pieces'}</h4>
+                  {!look.exact && <p className="inspo">Editorial inspiration. The illustration is a mood; these are the closest pieces in your wardrobe.</p>}
                   <ul className="pieces">
                     {SLOTS.map(([s]) => { const g = G[look.pieces[s]]; return (
                       <li key={s}><img src={g.img} alt="" /><div><b>{g.name}</b><small>{g.owned ? 'In your wardrobe' : `Optional addition · ${rupee(g.price)}`}</small></div>
@@ -198,8 +198,8 @@ export default function App() {
                         <span className="cap">{g.name}{!g.owned && <em> · {rupee(g.price)}</em>}</span>
                       </div>
                     ) })}
-                    {match && <div className="match"><img src={match.img} alt="" /><span>Matches “{match.title}”</span></div>}
                   </div>
+                  <div className="match-slot">{match && <div className="match" key={match.id}><img src={match.img} alt="" /><span>Matches “{match.title}”</span></div>}</div>
                   <div className="studio-tabs" role="tablist">{SLOTS.map(([s, l]) => <button key={s} role="tab" aria-selected={slotTab === s} className={slotTab === s ? 'on' : ''} onClick={() => setSlotTab(s)}>{l}</button>)}</div>
                   <div className="carousel">
                     {GARMENTS.filter((g) => g.slot === slotTab && (!ownedOnly || g.owned)).map((g) => (
