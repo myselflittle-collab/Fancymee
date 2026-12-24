@@ -1,6 +1,6 @@
 # Fancymee · Behance case study
 
-14 magazine-style boards (3200 px wide) and 24 app screens (1170 × 2532) for the Fancymee styling-app concept.
+14 magazine-style boards (3200 px wide) and 25 app screens (1170 × 2532) for the Fancymee styling-app concept.
 
 - `out/boards/` – upload to Behance in order 01 → 14
 - `out/screens/` – every screen as its own image

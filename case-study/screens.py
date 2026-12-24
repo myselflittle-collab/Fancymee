@@ -75,20 +75,22 @@ def s03():
 # 04 today
 def s04():
     L = LOOKS["commute"]
-    items = "".join(thumb(k, 62, 16, "#fff", 6, "own" if P[k][3] else "buy") for k in L["items"])
-    days = [("Thu", "24", "commute", True), ("Fri", "25", "christmas", False), ("Sat", "26", "sangeet", False), ("Sun", "27", "weekend", False)]
-    strip = "".join(f'<div style="flex:1;background:{"#fff" if not on else C["ink"]};color:{"#fff" if on else C["ink"]};border-radius:18px;padding:9px 6px;text-align:center"><div style="font:600 11px Jak;opacity:.7">{d}</div><div style="font:700 17px Brico">{n}</div><div style="display:flex;justify-content:center;margin-top:4px">{"".join(f"<img src={cut(i)} style=width:20px;height:20px;object-fit:contain>" for i in LOOKS[k]["items"][:2])}</div></div>' for d, n, k, on in days)
+    items = "".join(thumb(k, 54, 14, "#fff", 5, "own" if P[k][3] else "buy") for k in L["items"])
     return screen(f'''{hdr("Hi, Meera", "Thursday 24 Dec · Bengaluru", None, f'<div class="ib">{ic("bell",20)}<i class="dot"></i></div>')}
-<div class="body" style="gap:12px">
-  <div style="position:relative;height:340px;border-radius:28px;overflow:hidden" class="paint">
-    <img src="img/meera.png" style="position:absolute;right:-10px;bottom:-6px;height:350px">
-    <div style="position:absolute;left:16px;top:16px;display:flex;gap:6px"><span class="chip" style="padding:6px 10px">{ic('sun',14,C['coral'])} 24° / 16°</span><span class="chip" style="padding:6px 10px">Office</span></div>
-    <div style="position:absolute;left:16px;top:66px;width:170px"><div class="lab" style="color:{C['coral']}">Today's outfit</div><div class="d" style="font:700 27px/1.02 Brico;margin-top:6px">{L['name']}</div><p class="mu" style="font-size:12px;margin-top:8px;line-height:1.4">3 of 4 pieces already in your wardrobe.</p></div>
-    <div style="position:absolute;left:14px;bottom:14px;display:grid;grid-template-columns:62px 62px;gap:8px">{items}</div>
+<div class="body" style="gap:10px">
+  <div class="seg"><span class="on">My wardrobe</span><span>+1 piece</span><span>Explore new</span></div>
+  <div style="position:relative;height:300px;border-radius:28px;overflow:hidden" class="paint">
+    <img src="img/meera.png" style="position:absolute;right:-6px;bottom:-6px;height:312px">
+    <div style="position:absolute;left:16px;top:16px;width:190px"><div class="lab" style="color:{C['coral']}">Today's outfit</div><div class="d" style="font:700 25px/1.02 Brico;margin-top:5px">{L['name']}</div>
+      <div style="display:flex;flex-direction:column;gap:4px;margin-top:9px;font:600 11.5px Jak">
+        <span>{ic('sun',13,C['coral'])} Linen for 24° and sun</span><span>{ic('cal',13,C['coral'])} Office · client review</span><span>{ic('hanger',13,C['coral'])} 3 of 4 already yours</span></div></div>
+    <div style="position:absolute;left:14px;bottom:14px;display:grid;grid-template-columns:54px 54px;gap:7px">{items}</div>
   </div>
-  <div class="row" style="gap:8px"><div class="btn" style="flex:1;height:46px;font-size:14px">Wear this</div><div class="btn w" style="flex:1;height:46px;font-size:14px">{ic('shuffle',17)} Another idea</div></div>
-  <div class="row"><b style="font:700 16px Brico">This week</b><span class="co" style="font:600 12.5px Jak">Planner</span></div>
-  <div style="display:flex;gap:8px">{strip}</div>
+  <div class="row" style="gap:8px"><div class="btn" style="flex:1;height:46px;font-size:14px">Wear this</div><div class="btn w" style="flex:1;height:46px;font-size:14px">Change occasion</div></div>
+  <div class="card row" style="padding:10px 12px;gap:10px">
+    <div style="display:flex">{thumb('kurta',48,12,C['paper'],4)}{thumb('dupatta',48,12,C['paper'],4)}</div>
+    <div style="flex:1"><div style="font:700 13px Jak">Not worn in 34 days</div><div class="mu" style="font-size:11.5px">Sage kurta + block-print dupatta</div></div>
+    <span class="tag own" style="font-size:11px">₹0 to wear</span></div>
 </div>''', "Today")
 
 # 05 explore
@@ -214,9 +216,9 @@ def s13():
     return screen(f'''{hdr("Style me", "The styling table", None, f'<div class="ib">{ic("shuffle",19)}</div><div class="ib">{ic("heart",19)}</div>')}
 <div style="margin:0 20px;height:476px;border-radius:30px;background:#FBE3D6;position:relative;overflow:hidden;flex:none;background-image:radial-gradient(#e9c9b8 1.2px,transparent 1.2px);background-size:18px 18px">
   {pieces}
-  <div style="position:absolute;left:150px;top:140px;width:36px;height:36px;border-radius:50%;background:{C['ink']};display:grid;place-items:center">{ic('swap',16,'#fff')}</div>
+  <div style="position:absolute;left:146px;top:136px;width:48px;height:48px;border-radius:50%;background:{C['ink']};display:grid;place-items:center">{ic('swap',20,'#fff')}</div>
   <span class="chip" style="position:absolute;right:12px;top:12px;padding:6px 10px">{ic('sun',13,C['coral'])} Works for 24°</span>
-  <span class="chip c" style="position:absolute;left:12px;bottom:12px;padding:7px 11px">3 owned · 1 to buy</span>
+  <span class="chip c" style="position:absolute;left:12px;bottom:12px;padding:7px 11px">3 of 4 owned · ₹1,799 to complete</span><span class="chip" style="position:absolute;right:12px;bottom:12px;padding:7px 11px">{ic("back",13)} Undo</span>
 </div>
 <div style="padding:12px 20px 0"><div class="row"><span class="lab">Swap a piece · tops you own</span><span class="mu" style="font-size:11.5px">Drag onto table</span></div>
 <div style="display:flex;gap:9px;margin-top:9px">{tray}</div></div>''', "Style me")
@@ -237,15 +239,18 @@ def s14():
 
 # 15 try-on setup
 def s15():
-    bodies = [("img/try-1.png", "Petite", False), ("img/try-2.png", "Curvy", True), ("img/try-3.png", "Tall", False)]
-    b = "".join(f'<div style="flex:1;border-radius:22px;background:{"#fff" if not on else C["pink"]};height:210px;padding:10px 4px 0;text-align:center;{"outline:3px solid "+C["coral"]+";outline-offset:-3px" if on else ""}"><img src="{p}" style="height:160px;object-fit:contain"><div style="font:600 12.5px Jak;margin-top:6px">{n}</div></div>' for p, n, on in bodies)
+    bodies = [("img/meera.png", "A", False), ("img/try-1.png", "B", False), ("img/try-2.png", "C", True), ("img/try-3.png", "D", False)]
+    b = "".join(f'<div style="flex:1;border-radius:20px;background:#fff;height:186px;padding:8px 2px 0;text-align:center;{"outline:2px solid "+C["coral"]+";outline-offset:-2px" if on else ""}"><img src="{p}" style="height:146px;object-fit:contain"><div style="font:700 12px Jak;margin-top:4px;display:flex;justify-content:center;gap:4px;align-items:center">{ic("check",12,C["coral"],3) if on else ""}{n}</div></div>' for p, n, on in bodies)
+    tones = "".join(f'<i style="width:34px;height:34px;border-radius:50%;background:{t};{"outline:2px solid "+C["coral"]+";outline-offset:2px" if k==3 else ""}"></i>' for k, t in enumerate(["#F3D2B8", "#E2B48F", "#CF9A72", "#B47A52", "#8E5A3B", "#5E3B27"]))
     return screen(f'''{hdr("Try it on", "Illustrated preview", "back")}
-<div class="body" style="gap:14px">
-  <p style="font-size:13.5px;line-height:1.45">Choose the figure closest to yours. We draw the outfit on it so you can judge colour and proportion.</p>
-  <div style="display:flex;gap:9px">{b}</div>
-  <div class="card"><div class="row"><span style="font-size:13.5px">Height</span><b style="font:700 14px Jak">5′ 4″ · 163 cm</b></div><div class="row" style="margin-top:12px"><span style="font-size:13.5px">I like my fit</span><div class="seg" style="background:{C['paper']};width:190px"><span>Close</span><span class="on">Relaxed</span></div></div></div>
-  <div class="note">{ic('lock',18)}<span>No photos of you are needed or stored. Previews are illustrations, not a prediction of how a garment will fit.</span></div>
-  <div class="btn" style="margin-top:auto;margin-bottom:34px">Show my preview</div>
+<div class="body" style="gap:12px">
+  <p style="font-size:13px;line-height:1.45">Pick the silhouette closest to yours. Shape, height and skin tone are set separately.</p>
+  <div style="display:flex;gap:7px">{b}</div>
+  <div class="card"><div class="lab">Skin tone</div><div style="display:flex;justify-content:space-between;margin-top:10px">{tones}</div>
+    <div class="row" style="margin-top:12px"><span style="font-size:13px">Height</span><b style="font:700 13.5px Jak">5′ 4″ · 163 cm</b></div>
+    <div class="row" style="margin-top:10px"><span style="font-size:13px">Fit I like</span><div class="seg" style="background:{C['paper']};width:180px"><span>Close</span><span class="on">Relaxed</span></div></div></div>
+  <div style="margin-top:auto;font:600 12px Jak;color:{C['mute']};display:flex;gap:6px">{ic('info',14)} Illustrated style preview, not a fit prediction. No photos of you.</div>
+  <div class="btn" style="margin-bottom:34px">Show my preview</div>
 </div>''')
 
 # 16 illustrated preview
@@ -286,9 +291,10 @@ def s18():
 <div class="body" style="padding-top:16px;gap:12px">
   <div class="row" style="align-items:flex-start"><div><div class="lab">{b}</div><div class="d" style="font:700 23px/1.1 Brico;margin-top:3px">{n}</div></div><div style="font:800 22px Brico">{inr(pr)}</div></div>
   <div style="display:flex;gap:7px">{''.join(f'<span class="chip {"on" if s=="M" else ""}" style="width:46px;justify-content:center">{s}</span>' for s in ["XS","S","M","L","XL"])}<span class="mu" style="font-size:11.5px;align-self:center;margin-left:4px">Runs small</span></div>
-  <div class="row" style="font-size:12.5px"><span class="mu">{fab} · {col} · Machine wash</span></div>
+  <div class="row" style="font-size:12px"><span class="mu">{fab} · {col} · Machine wash</span></div>
+  <div class="card row" style="padding:10px 12px;font-size:12px"><span><b>Loom &amp; Lane</b> · M in stock · price checked 9:12 am</span>{ic("ext",15)}</div>
   <div><div class="lab" style="margin-bottom:8px">Pairs with 4 things you own</div><div style="display:flex;gap:8px">{pairs}</div></div>
-  <div class="btn" style="margin-top:auto;margin-bottom:34px">Add to shopping list</div>
+  <div class="btn" style="margin-top:auto;margin-bottom:34px">Continue to retailer · ₹1,799</div>
 </div>''')
 
 # 19 shopping list & handoff
@@ -365,7 +371,25 @@ def s24():  # loading / generating looks
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">{sk}</div>
 </div>''', "Today")
 
+def s25():  # batch add with one imperfect photo
+    shots = [("cardigan",0), ("jeans",0), ("kurta",0), ("dupatta",1), ("white-shirt",0), ("sneakers",0), ("saree",0), ("jhumkas",0)]
+    bgs = ["#d9cbbf", "#cfc2c9", "#d6d0c4", "#c9bfb5"]
+    def raw(k, bad, i):
+        return f'''<div style="position:relative;height:96px;border-radius:14px;overflow:hidden;background:{bgs[i%4]};background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 6px,transparent 6px 14px)">
+        <img src="{cut(k)}" style="position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain;transform:rotate({(i*7)%11-5}deg);{"filter:blur(3px) brightness(.8)" if bad else "filter:brightness(.92) contrast(.95)"}">
+        <span style="position:absolute;right:5px;top:5px;width:20px;height:20px;border-radius:50%;background:{C['coral'] if bad else '#fff'};display:grid;place-items:center">{ic('info',12,'#fff',2.6) if bad else ic('check',12,C['coral'],3)}</span></div>'''
+    grid = "".join(raw(k, b, i) for i, (k, b) in enumerate(shots))
+    return screen(f'''{hdr("Add in bulk", "Up to 8 photos at a time", "x")}
+<div class="body" style="gap:12px">
+  <div class="card" style="padding:12px 14px"><div class="row"><b style="font:700 14px Jak">12 of 48 pieces added</b><span class="mu" style="font-size:11.5px">No need to finish</span></div>
+    <div style="height:8px;border-radius:4px;background:{C['line']};margin-top:9px;overflow:hidden"><i style="display:block;width:25%;height:100%;background:{C['coral']}"></i></div></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">{grid}</div>
+  <div class="note p">{ic('info',18)}<span><b>1 photo is too blurry.</b> The dupatta will be skipped; retake it whenever you like.</span></div>
+  <div class="card" style="padding:12px 14px"><div class="lab">Check our guesses</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px"><span class="chip">Cardigan · Pink ✎</span><span class="chip">Jeans · Blue ✎</span><span class="chip">Kurta · Sage ✎</span><span class="chip">+4 more</span></div></div>
+  <div class="btn" style="margin-top:auto;margin-bottom:34px">Save 7 pieces</div>
+</div>''', None)
+
 SCREENS = [("S01-welcome", s01), ("S02-style-quiz", s02), ("S03-fit-preferences", s03), ("S04-today", s04), ("S05-explore", s05), ("S06-search", s06),
            ("S07-outfit-detail", s07), ("S08-saved-looks", s08), ("S09-wardrobe", s09), ("S10-add-garment", s10), ("S11-item-detail", s11), ("S12-planner", s12),
            ("S13-style-me", s13), ("S14-compare", s14), ("S15-try-on-setup", s15), ("S16-preview", s16), ("S17-shop-the-look", s17), ("S18-product", s18),
-           ("S19-shopping-list", s19), ("S20-profile", s20), ("S21-empty-wardrobe", s21), ("S22-upload-failed", s22), ("S23-unavailable", s23), ("S24-loading", s24)]
+           ("S19-shopping-list", s19), ("S20-profile", s20), ("S21-empty-wardrobe", s21), ("S22-upload-failed", s22), ("S23-unavailable", s23), ("S24-loading", s24), ("S25-bulk-add", s25)]

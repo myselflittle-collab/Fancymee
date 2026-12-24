@@ -80,19 +80,24 @@ def b04():
     pairs = [("look-saree", ["saree", "jhumkas", "juttis"]), ("look-kurta", ["kurta", "dupatta", "jeans"]), ("look-denim", ["white-shirt", "jeans", "sneakers"]), ("look-dress", ["dress", "cardigan", "crossbody"])]
     cols = ""
     for i, (lk, ks) in enumerate(pairs):
-        x = 150 + i * 740
-        cols += f'<img src="img/{lk}.png" style="position:absolute;left:{x}px;top:520px;height:1050px">'
+        x = 160 + i * 740
+        cols += f'<img src="img/{lk}.png" style="position:absolute;left:{x}px;top:500px;height:960px">'
         for j, k in enumerate(ks):
-            cols += f'<div style="position:absolute;left:{x+330}px;top:{600+j*330}px;width:290px;height:290px;border-radius:36px;background:#fff;padding:26px;box-shadow:0 20px 40px rgba(48,35,44,.08)"><img src="{cut(k)}" style="width:100%;height:100%;object-fit:contain"></div>'
-    return board(4, 2200, f'''
-<div class="kick" style="position:absolute;left:150px;top:150px">Art direction</div>
-<div class="H2" style="position:absolute;left:150px;top:220px;width:2400px">Paint for the feeling. Photographs for the facts.</div>
+            cols += f'<div style="position:absolute;left:{x+320}px;top:{560+j*300}px;width:270px;height:270px;border-radius:34px;background:#fff;padding:24px;box-shadow:0 20px 40px rgba(48,35,44,.08)"><img src="{cut(k)}" style="width:100%;height:100%;object-fit:contain"></div>'
+    # close-up comparisons: painted crop vs product photo
+    def cmp(lk, crop, k, label, x):
+        L, T, Wd = crop
+        return (f'<div style="position:absolute;left:{x}px;top:1640px;display:flex;gap:16px;align-items:flex-end">'
+                f'<div style="width:420px;height:420px;border-radius:40px;overflow:hidden;background:{C["paper"]};position:relative"><img src="img/{lk}.png" style="position:absolute;width:{Wd}px;left:{-L}px;top:{-T}px"></div>'
+                f'<div style="width:420px;height:420px;border-radius:40px;background:#fff;padding:30px"><img src="{cut(k)}" style="width:100%;height:100%;object-fit:contain"></div></div>'
+                f'<div class="cap" style="position:absolute;left:{x}px;top:2080px;font-size:28px">{label}<span class="sm" style="font-size:26px"> · painted / photographed</span></div>')
+    return board(4, 2300, f'''
+<div class="kick" style="position:absolute;left:160px;top:150px">Art direction</div>
+<div class="H2" style="position:absolute;left:160px;top:220px;width:2600px">Paint for the feeling. Photographs for the facts.</div>
 {cols}
-<div style="position:absolute;left:150px;right:150px;top:1700px;display:grid;grid-template-columns:repeat(3,1fr);gap:80px">
-  <div class="cap"><b>People are painted</b><span class="sm">Warm, hand-painted characters keep the app human and never pretend to be a fit model.</span></div>
-  <div class="cap"><b>Products are photographed</b><span class="sm">Every garment is a true-colour studio photo with fabric, stitching and hardware visible.</span></div>
-  <div class="cap"><b>Same piece, everywhere</b><span class="sm">The wine shirt you see painted is the exact shirt in your wardrobe and in the shop.</span></div>
-</div>''')
+{cmp("look-saree", (60, 560, 900), "saree", "Zari border", 160)}
+{cmp("look-saree", (300, 120, 1500), "jhumkas", "Pearl jhumkas", 1100)}
+{cmp("look-dress", (260, 520, 1100), "crossbody", "Leather crossbody", 2040)}''')
 
 # 05 getting to know your style
 def b05():
@@ -137,56 +142,70 @@ def b07():
 
 # 08 rediscover wardrobe
 def b08():
-    flat = [("white-shirt", 120, 160, 330, -10), ("jeans", 430, 90, 470, 4), ("kurta", 880, 120, 430, -6), ("dupatta", 200, 560, 330, 8), ("saree", 560, 600, 300, -4), ("cardigan", 900, 620, 300, 6), ("jhumkas", 1260, 380, 170, 0), ("sneakers", 1240, 640, 240, -6)]
+    flat = [("white-shirt", 60, 120, 300, -10), ("jeans", 330, 60, 430, 4), ("kurta", 740, 90, 390, -6), ("dupatta", 120, 500, 300, 8), ("saree", 460, 520, 270, -4), ("cardigan", 770, 540, 270, 6)]
     fl = "".join(f'<img class="prod" src="{cut(k)}" style="left:{x}px;top:{y}px;height:{h}px;transform:rotate({r}deg)">' for k, x, y, h, r in flat)
+    step = lambda inner, t, x: f'<div style="position:absolute;left:{x}px;top:1560px;width:300px"><div style="height:300px;border-radius:30px;overflow:hidden;position:relative">{inner}</div><div class="cap" style="margin-top:14px;font-size:26px">{t}</div></div>'
+    raw = f'<div style="position:absolute;inset:0;background:#cfc2c9;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 12px,transparent 12px 28px)"></div><img src="{cut("kurta")}" style="position:absolute;inset:30px;width:240px;height:240px;object-fit:contain;transform:rotate(-7deg);filter:brightness(.9) contrast(.92)">'
+    det = raw + f'<div style="position:absolute;inset:34px 56px;border:4px dashed {C["coral"]};border-radius:18px"></div>'
+    saved = f'<div style="position:absolute;inset:0;background:#fff;padding:30px"><img src="{cut("kurta")}" style="width:100%;height:100%;object-fit:contain"></div><span class="tag own" style="position:absolute;left:16px;bottom:16px;font-size:20px">Kurta · Sage</span>'
     return board(8, 2300, f'''
-<div class="kick" style="position:absolute;left:150px;top:150px">My wardrobe</div>
-<div class="H2" style="position:absolute;left:150px;top:220px;width:1500px">Rediscover what you already own.</div>
-<div style="position:absolute;left:150px;top:560px;width:1500px;height:1000px;border-radius:50px;background:#F3DCCD">{fl}</div>
-<p class="txt" style="position:absolute;left:150px;top:1640px;width:1450px">Snap a garment on the bed; the background is removed and it is tagged by type, colour, fabric and occasion. Cost per wear and a weekly planner turn a pile of clothes into a rotation.</p>
-{ph("S09-wardrobe", 1760, 200, 500, 0, 3)}
-{ph("S10-add-garment", 2380, 200, 500, 0, 3)}
-{ph("S11-item-detail", 1760, 1300, 360, 0, 3)}
-{ph("S12-planner", 2380, 1300, 360, 0, 3)}''')
+<div class="kick" style="position:absolute;left:160px;top:150px;color:{C['ink']}">My wardrobe</div>
+<div class="H2" style="position:absolute;left:160px;top:220px;width:1500px">Rediscover what you already own.</div>
+<div style="position:absolute;left:160px;top:540px;width:1240px;height:880px;border-radius:50px;background:#E9E2F7">{fl}</div>
+{step(raw, "1 · A real photo on the bed", 160)}{step(det, "2 · Garment detected", 500)}{step(saved, "3 · Saved and tagged", 840)}
+<p class="sm" style="position:absolute;left:1200px;top:1560px;width:360px;font-size:30px">Start with five pieces, add eight at a time, fix any wrong tag with one tap.</p>
+{ph("S25-bulk-add", 1640, 220, 600, -2, 3)}
+{ph("S09-wardrobe", 2380, 300, 560, 2, 3)}''', bg=C['lilac'])
 
 # 09 styling table
 def b09():
     def var(ks, title, price, x, bg):
-        im = "".join(f'<img src="{cut(k)}" style="position:absolute;{p}">' for k, p in zip(ks, ["left:30px;top:40px;height:260px;transform:rotate(-5deg)", "left:260px;top:120px;height:380px;transform:rotate(4deg)", "left:20px;top:330px;height:200px", "left:300px;top:500px;height:120px"]))
-        return f'<div style="position:absolute;left:{x}px;top:1420px;width:560px"><div style="position:relative;height:660px;border-radius:40px;background:{bg}">{im}</div><div class="cap" style="margin-top:20px"><b>{title}</b><span class="sm">{price}</span></div></div>'
-    return board(9, 2420, f'''
-<div class="kick" style="position:absolute;left:150px;top:150px">Signature feature</div>
-<div class="H" style="position:absolute;left:150px;top:220px;width:1500px">The styling table.</div>
-<p class="txt" style="position:absolute;left:150px;top:640px;width:1250px">Real product photos laid out like clothes on a bed. Drag a piece from the tray, swap one item, see what you own and what you would need to buy, all in under a minute.</p>
-{ph("S13-style-me", 1600, 160, 600, -2, 3)}
-{ph("S14-compare", 2340, 300, 520, 3, 3)}
-{var(["shirt","trousers","tote","kolhapuri"], "A · Warm", "₹1,799 to buy · 3 owned", 150, '#fff')}
-{var(["white-shirt","trousers","crossbody","sneakers"], "B · Crisp", "₹3,698 to buy · 2 owned", 770, C['lilac'])}
-{var(["kurta","jeans","dupatta","kolhapuri"], "C · Kurta day", "₹0 · all owned", 1390, C['butter'])}''')
+        im = "".join(f'<img src="{cut(k)}" style="position:absolute;{p}">' for k, p in zip(ks, ["left:30px;top:40px;height:240px;transform:rotate(-5deg)", "left:240px;top:110px;height:350px;transform:rotate(4deg)", "left:20px;top:300px;height:190px", "left:290px;top:470px;height:110px"]))
+        return f'<div style="position:absolute;left:{x}px;top:1560px;width:520px"><div style="position:relative;height:600px;border-radius:40px;background:{bg}">{im}</div><div class="cap" style="margin-top:18px"><b>{title}</b><span class="sm">{price}</span></div></div>'
+    return board(9, 2400, f'''
+<div class="kick" style="position:absolute;left:160px;top:150px">Signature feature</div>
+<div class="H" style="position:absolute;left:160px;top:220px;width:1500px">The styling table.</div>
+<div style="position:absolute;left:160px;top:520px;width:1050px;height:850px;border-radius:50px;background:#FBE3D6;background-image:radial-gradient(#e9c9b8 2.4px,transparent 2.4px);background-size:36px 36px">
+  {prod("white-shirt", 70, 40, 360, -5)}{prod("shirt", 70, 40, 360, -5).replace('class="prod"','class="prod" style="opacity:0"')}
+  {prod("trousers", 440, 120, 560, 4)}{prod("crossbody", 60, 450, 300, -6)}{prod("sneakers", 690, 640, 180, 6)}
+  <div style="position:absolute;left:330px;top:250px;width:96px;height:96px;border-radius:50%;background:{C['ink']};display:grid;place-items:center">{ic('swap',44,'#fff')}</div>
+  <div class="pt" style="left:40px;top:760px">B · 2 of 4 owned<i>₹3,698 to complete</i></div>
+</div>
+<div style="position:absolute;left:1240px;top:620px;width:300px" class="cap"><b>One swap</b><span class="sm" style="font-size:28px">Wine shirt → white poplin. Ownership and cost update as you drop the piece; Undo is one tap.</span></div>
+{ph("S13-style-me", 1620, 160, 640, -2, 3)}
+{ph("S14-compare", 2420, 360, 500, 3, 3)}
+{var(["shirt","trousers","tote","kolhapuri"], "A · Warm", "3 of 4 owned · ₹1,799", 160, '#fff')}
+{var(["white-shirt","trousers","crossbody","sneakers"], "B · Crisp", "2 of 4 owned · ₹3,698", 740, C['lilac'])}
+{var(["kurta","jeans","dupatta","kolhapuri"], "C · Kurta day", "4 of 4 owned · ₹0 to wear", 1320, C['butter'])}''')
 
 # 10 see yourself differently
 def b10():
-    return board(10, 2200, f'''
-<img src="img/trio.jpg" style="position:absolute;left:0;top:0;width:1900px;height:1267px;object-fit:cover">
-<div class="kick" style="position:absolute;left:150px;top:1340px">Illustrated try-on</div>
-<div class="H2" style="position:absolute;left:150px;top:1410px;width:1700px">See yourself, honestly.</div>
-<p class="txt" style="position:absolute;left:150px;top:1700px;width:1650px">Petite, curvy or tall: the outfit is painted on a figure close to yours to judge colour and proportion. No selfies are needed, and the app says plainly that a painting is not a fit prediction.</p>
-{ph("S15-try-on-setup", 2010, 220, 520, 0, 3)}
-{ph("S16-preview", 2560, 520, 520, 0, 4)}''', bg=C['paper'])
+    figs = "".join(f'<img src="img/{f}.png" style="position:absolute;left:{x}px;bottom:560px;height:{h}px">' for f, x, h in [("meera", 120, 1080), ("try-1", 560, 960), ("try-2", 920, 1060), ("try-3", 1360, 1140)])
+    tones = "".join(f'<i style="display:inline-block;width:70px;height:70px;border-radius:50%;background:{t};margin-right:18px"></i>' for t in ["#F3D2B8", "#E2B48F", "#CF9A72", "#B47A52", "#8E5A3B", "#5E3B27"])
+    return board(10, 2300, f'''
+{figs}
+<div style="position:absolute;left:160px;top:1800px;width:1650px;height:3px;background:{C['ink']}"></div>
+<div class="kick" style="position:absolute;left:160px;top:120px">Illustrated try-on</div>
+<div class="H2" style="position:absolute;left:160px;top:1840px;width:1700px">See yourself, honestly.</div>
+<p class="sm" style="position:absolute;left:160px;top:2010px;width:1180px">Four silhouettes, six skin tones, height and fit set separately. The preview is labelled an illustration, not a fit prediction, and no selfie is ever needed.</p>
+<div style="position:absolute;left:1420px;top:2015px">{tones}</div>
+{ph("S15-try-on-setup", 2010, 200, 520, 0, 3)}
+{ph("S16-preview", 2560, 520, 520, 0, 4)}''')
 
 # 11 shop only what you need
 def b11():
     items = [("shirt", True), ("trousers", False), ("tote", True), ("kolhapuri", True)]
-    row = "".join(f'<div style="text-align:center"><div style="width:300px;height:300px;border-radius:40px;background:#fff;padding:26px;{"" if o else "outline:6px solid "+C["coral"]+";outline-offset:-6px"}"><img src="{cut(k)}" style="width:100%;height:100%;object-fit:contain"></div><div style="font:700 30px Jak;margin-top:16px">{"Owned" if o else "₹1,799 to buy"}</div></div>' for k, o in items)
+    row = "".join(f'<div style="text-align:center"><div style="width:280px;height:280px;border-radius:40px;background:#fff;padding:24px;{"" if o else "outline:6px solid "+C["coral"]+";outline-offset:-6px"}"><img src="{cut(k)}" style="width:100%;height:100%;object-fit:contain"></div><div style="font:700 28px Jak;margin-top:14px">{"Owned" if o else "To buy"}</div></div>' for k, o in items)
     return board(11, 2200, f'''
-<div class="kick" style="position:absolute;left:150px;top:150px">Shopping</div>
-<div class="H2" style="position:absolute;left:150px;top:220px;width:1500px">Shop only what you need.</div>
-<div style="position:absolute;left:150px;top:600px;display:flex;gap:36px">{row}</div>
-<div style="position:absolute;left:150px;top:1060px;width:1420px" class="rule"></div>
-<div style="position:absolute;left:150px;top:1110px;display:flex;gap:120px">
-  <div><div class="sm">Full outfit, new</div><div class="d" style="font:800 120px Brico;color:{C['mute']};text-decoration:line-through">₹5,596</div></div>
-  <div><div class="sm">What you actually need</div><div class="d co" style="font:800 120px Brico">₹1,799</div></div></div>
-<p class="txt" style="position:absolute;left:150px;top:1420px;width:1400px">Cheaper alternatives sit next to every missing piece. Checkout happens on the retailer's own site, and the commission disclosure is written in plain words.</p>
+<div class="kick" style="position:absolute;left:160px;top:150px">Shopping</div>
+<div class="H2" style="position:absolute;left:160px;top:220px;width:1500px">Shop only what you need.</div>
+<div style="position:absolute;left:160px;top:560px;display:flex;gap:30px">{row}</div>
+<div style="position:absolute;left:160px;top:1000px;width:1440px" class="rule"></div>
+<div style="position:absolute;left:160px;top:1050px;display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:40px;width:1440px;align-items:end">
+  <div><div class="sm">Complete look</div><div class="d" style="font:800 84px Brico;color:{C['mute']}">₹5,596</div></div>
+  <div><div class="sm">Already owned</div><div class="d" style="font:800 84px Brico;color:#6d8c4e">−₹3,797</div></div>
+  <div><div class="sm">Actual new spend</div><div class="d co" style="font:800 112px Brico">₹1,799</div></div></div>
+<p class="txt" style="position:absolute;left:160px;top:1360px;width:1400px;font-size:36px">Every missing piece shows cheaper alternatives, live size availability and when its price was last checked. Checkout continues on the retailer's own site with the commission disclosed in plain words.</p>
 {ph("S17-shop-the-look", 1700, 240, 440, -2, 3)}
 {ph("S18-product", 2220, 160, 440, 0, 4)}
 {ph("S19-shopping-list", 2700, 300, 400, 3, 3)}''', bg="#FFF6F0")
@@ -194,42 +213,41 @@ def b11():
 # 12 every interaction
 def b12():
     return board(12, 2300, f'''
-<div class="kick" style="position:absolute;left:150px;top:150px">Flow &amp; states</div>
-<div class="H2" style="position:absolute;left:150px;top:220px;width:2600px">From “what do I wear?” to “done” in four taps.</div>
-{ph("S04-today", 150, 560, 380)}{ph("S07-outfit-detail", 900, 560, 380)}{ph("S13-style-me", 1650, 560, 380)}{ph("S17-shop-the-look", 2400, 560, 380)}
-{"".join(f'<div style="position:absolute;left:{580+i*750}px;top:930px;font:800 80px Brico;color:{C["coral"]}">→</div>' for i in range(3))}
-<div style="position:absolute;left:150px;right:150px;top:1460px" class="rule"></div>
-<div class="kick" style="position:absolute;left:150px;top:1510px;color:{C['ink']}">And when things are not perfect</div>
-<div style="position:absolute;left:150px;top:1590px;display:flex;gap:60px">
-  {''.join(f'<div style="width:660px;display:flex;gap:26px;align-items:flex-start"><img src="out/screens/{s}.png" style="width:250px;border-radius:30px;box-shadow:0 20px 40px rgba(48,35,44,.15)"><div class="cap" style="font-size:26px"><b style="font-size:34px">{t}</b><span class="sm" style="font-size:26px">{d}</span></div></div>' for s, t, d in [("S21-empty-wardrobe","Empty wardrobe","A clear first step instead of a blank grid."),("S22-upload-failed","Upload failed","Says why, and that the photo was not kept."),("S23-unavailable","Sold out","Suggests something you already own."),("S24-loading","Styling","Shows progress, not a spinner.")][:4])}
-</div>''')
+<div class="kick" style="position:absolute;left:160px;top:150px;color:{C['butter']}">Flow &amp; states</div>
+<div class="H2" style="position:absolute;left:160px;top:220px;width:2600px;color:#fff">From “what do I wear?” to “done” in four taps.</div>
+{ph("S04-today", 160, 560, 380)}{ph("S07-outfit-detail", 900, 560, 380)}{ph("S13-style-me", 1640, 560, 380)}{ph("S17-shop-the-look", 2380, 560, 380)}
+{"".join(f'<div style="position:absolute;left:{585+i*740}px;top:930px;font:800 80px Brico;color:{C["coral"]}">→</div>' for i in range(3))}
+<div class="kick" style="position:absolute;left:160px;top:1460px;color:{C['butter']}">And when things are not perfect</div>
+<div style="position:absolute;left:160px;top:1540px;display:flex;gap:40px">
+  {''.join(f'<div style="width:690px;display:flex;gap:24px;align-items:flex-start"><img src="out/screens/{s}.png" style="width:270px;border-radius:30px"><div class="cap" style="font-size:26px;color:#fff"><b style="font-size:36px;color:#fff">{t}</b><span style="font:500 26px/1.45 Jak;color:#d9c9cf">{d}</span></div></div>' for s, t, d in [("S21-empty-wardrobe","Empty wardrobe","A first step, not a blank grid."),("S22-upload-failed","Upload failed","Says why; the photo is not kept."),("S23-unavailable","Sold out","Suggests a piece you own."),("S24-loading","Styling","Progress, not a spinner.")])}
+</div>''', bg=C['ink'], fol_col="#bfaeb6")
 
 # 13 real world mockups
 def b13():
     return board(13, 2100, f'''
 <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 60% 50%,#FFE3D3 0%,#F6CDBB 70%)"></div>
-<div class="H" style="position:absolute;left:150px;top:150px;width:1200px;z-index:3">Made for the morning rush.</div>
-<p class="txt" style="position:absolute;left:150px;top:720px;width:1000px;z-index:3">One outfit, already planned, built from what is in the cupboard. Ten seconds, then out of the door.</p>
-<img src="img/meera.png" style="position:absolute;left:220px;top:1000px;height:1080px;z-index:2">
-{ph("S04-today", 1300, 260, 600, -8, 4)}
-{ph("S13-style-me", 2050, 340, 600, 6, 3)}
-{prod("tote", 1150, 1360, 520, -10, 6)}{prod("jhumkas", 2700, 1500, 300, 8, 6)}{prod("kolhapuri", 1950, 1640, 300, 4, 6)}
-<div style="position:absolute;left:2460px;top:160px;width:330px;height:210px;background:#fff;border-radius:24px;transform:rotate(8deg);box-shadow:0 20px 40px rgba(48,35,44,.15);padding:28px;z-index:5"><div style="font:800 34px Brico">fancymee</div><div style="font:600 24px Jak;color:{C['mute']};margin-top:6px">Wide-leg trousers · M</div><div style="font:800 40px Brico;color:{C['coral']};margin-top:16px">₹1,799</div></div>''')
+<div class="H" style="position:absolute;left:160px;top:150px;width:1200px;z-index:3">Made for the morning rush.</div>
+<p class="txt" style="position:absolute;left:160px;top:720px;width:1000px;z-index:3">One outfit, already planned, built from what is in the cupboard. Ten seconds, then out of the door.</p>
+<img src="img/meera.png" style="position:absolute;left:260px;top:1010px;height:1040px;z-index:2">
+{ph("S04-today", 1360, 120, 670, -7, 4)}
+{ph("S13-style-me", 2200, 330, 560, 5, 3)}
+{prod("tote", 1120, 1420, 480, -10, 6)}{prod("jhumkas", 2780, 1560, 280, 8, 6)}''')
 
 # 14 closing
 def b14():
     return board(14, 2100, f'''
-<img src="img/lookbook.jpg" style="position:absolute;right:0;top:0;width:1900px;height:1267px;object-fit:cover">
-<div style="position:absolute;left:150px;top:150px">{logo(110)}</div>
-<div class="H" style="position:absolute;left:150px;top:450px;width:1200px">Made for everyday style.</div>
-<p class="txt" style="position:absolute;left:150px;top:1060px;width:1100px">A styling companion that helps people wear more of what they own, and buy less but better.</p>
-<div style="position:absolute;left:150px;top:1440px;right:150px;display:grid;grid-template-columns:repeat(4,1fr);gap:60px">
-  <div class="cap"><b>24 screens</b><span class="sm">Onboarding, discovery, wardrobe, styling table, try-on, shopping, states.</span></div>
-  <div class="cap"><b>16 products</b><span class="sm">Studio product photography of fictional pieces from six fictional brands.</span></div>
-  <div class="cap"><b>Concept only</b><span class="sm">Fancymee, its brands, people and prices are fictional. Nothing is sold.</span></div>
-  <div class="cap"><b>Type</b><span class="sm">Bricolage Grotesque and Plus Jakarta Sans (SIL Open Font License).</span></div>
+<img src="img/scene-close.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(32,22,30,.9) 0%,rgba(32,22,30,.7) 36%,rgba(32,22,30,0) 58%)"></div>
+<div style="position:absolute;left:160px;top:150px">{logo(110, wcol='#fff')}</div>
+<div class="H" style="position:absolute;left:160px;top:420px;width:1200px;color:#fff">Made for everyday style.</div>
+<p class="txt" style="position:absolute;left:160px;top:1000px;width:1050px;color:#f1e3ea">A styling companion that helps people wear more of what they own, and buy less but better.</p>
+<div style="position:absolute;left:160px;top:1300px;width:1150px;display:grid;grid-template-columns:1fr 1fr;gap:44px 60px;color:#fff">
+  <div class="cap"><b style="color:#fff">25 screens</b><span style="font:500 28px/1.4 Jak;color:#d9c9cf">Onboarding, discovery, wardrobe, styling table, try-on, shopping and states.</span></div>
+  <div class="cap"><b style="color:#fff">16 products</b><span style="font:500 28px/1.4 Jak;color:#d9c9cf">Studio product photographs of fictional pieces from six fictional brands.</span></div>
+  <div class="cap"><b style="color:#fff">Concept only</b><span style="font:500 28px/1.4 Jak;color:#d9c9cf">Fancymee, its brands, people and prices are fictional. Nothing is sold.</span></div>
+  <div class="cap"><b style="color:#fff">Type</b><span style="font:500 28px/1.4 Jak;color:#d9c9cf">Bricolage Grotesque and Plus Jakarta Sans (SIL OFL).</span></div>
 </div>
-<div style="position:absolute;left:150px;top:1830px;font:800 56px Brico">Concept &amp; art direction: Purnananda Mishra</div>''')
+<div style="position:absolute;left:160px;top:1860px;font:800 52px Brico;color:#fff">Concept &amp; art direction: Purnananda Mishra</div>''', fol_col="#e9d7df")
 
 BOARDS = [("01-cover", b01), ("02-the-problem", b02), ("03-identity", b03), ("04-paint-meets-photography", b04), ("05-onboarding", b05),
           ("06-what-to-wear-today", b06), ("07-outfit-not-product", b07), ("08-wardrobe", b08), ("09-styling-table", b09), ("10-try-on", b10),
