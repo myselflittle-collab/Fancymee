@@ -1,5 +1,8 @@
 # Fancymee · Behance case study
 
+> **Status: LOCKED (final, approved by Purnananda on 27 Dec 2026).** Do not change these boards or screens without his explicit go-ahead. Locked version = git tag `case-study-locked`.
+
+
 14 magazine-style boards (3200 px wide) and 25 app screens (1170 × 2532) for the Fancymee styling-app concept.
 
 - `out/boards/` – upload to Behance in order 01 → 14
